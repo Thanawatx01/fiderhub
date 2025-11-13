@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบค้นหาของหาย</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <header class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <h1 class="text-3xl font-bold">🔍 ระบบค้นหาของหาย</h1>
+                <a href="login.html" class="bg-blue-700 hover:bg-blue-800 px-4 py-2 rounded-lg transition">
+                    เข้าสู่ระบบจัดการ
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-semibold mb-4">ค้นหาของหาย</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">ค้นหาชื่อ</label>
+                    <input 
+                        type="text" 
+                        id="searchName" 
+                        placeholder="กรอกชื่อของที่หาย..."
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">ประเภท</label>
+                    <select 
+                        id="searchType" 
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                        <option value="">ทั้งหมด</option>
+                        <option value="กระเป๋า">กระเป๋า</option>
+                        <option value="อิเล็กทรอนิกส์">อิเล็กทรอนิกส์</option>
+                        <option value="กุญแจ">กุญแจ</option>
+                        <option value="เสื้อผ้า">เสื้อผ้า</option>
+                        <option value="อื่นๆ">อื่นๆ</option>
+                    </select>
+                </div>
+            </div>
+            <button 
+                onclick="searchItems()" 
+                class="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition"
+            >
+                ค้นหา
+            </button>
+            <button 
+                onclick="clearSearch()" 
+                class="mt-4 ml-2 bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-lg transition"
+            >
+                ล้างการค้นหา
+            </button>
+        </div>
+
+        <div id="results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        </div>
+
+        <div id="noResults" class="hidden text-center py-12">
+            <p class="text-gray-500 text-lg">ไม่พบรายการที่ค้นหา</p>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายงาน - ระบบจัดการของหาย</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <header class="bg-indigo-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex justify-between items-center">
+                <h1 class="text-3xl font-bold">📈 รายงานและสถิติ</h1>
+                <div class="flex gap-3">
+                    <a href="dashboard.html" class="bg-indigo-700 hover:bg-indigo-800 px-4 py-2 rounded-lg transition">
+                        Dashboard
+                    </a>
+                    <a href="index.html" class="bg-indigo-700 hover:bg-indigo-800 px-4 py-2 rounded-lg transition">
+                        หน้าหลัก
+                    </a>
+                    <button onclick="logout()" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-lg transition">
+                        ออกจากระบบ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">รายการทั้งหมด</p>
+                        <p id="reportTotal" class="text-3xl font-bold text-gray-800">0</p>
+                    </div>
+                    <div class="bg-blue-100 p-4 rounded-full">
+                        <span class="text-3xl">📦</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">ยังไม่พบเจ้าของ</p>
+                        <p id="reportPending" class="text-3xl font-bold text-yellow-600">0</p>
+                        <p id="reportPendingPercent" class="text-sm text-gray-500">0%</p>
+                    </div>
+                    <div class="bg-yellow-100 p-4 rounded-full">
+                        <span class="text-3xl">⏳</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">พบเจ้าของแล้ว</p>
+                        <p id="reportFound" class="text-3xl font-bold text-green-600">0</p>
+                        <p id="reportFoundPercent" class="text-sm text-gray-500">0%</p>
+                    </div>
+                    <div class="bg-green-100 p-4 rounded-full">
+                        <span class="text-3xl">✅</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm mb-1">อัตราความสำเร็จ</p>
+                        <p id="reportSuccessRate" class="text-3xl font-bold text-indigo-600">0%</p>
+                    </div>
+                    <div class="bg-indigo-100 p-4 rounded-full">
+                        <span class="text-3xl">📊</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-4">รายการตามประเภท</h2>
+                <div class="h-64 flex items-end justify-center gap-3" id="typeChart">
+                </div>
+                <div id="typeLegend" class="mt-4 flex flex-wrap gap-4 justify-center">
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-4">รายการตามสถานะ</h2>
+                <div class="h-64 flex items-center justify-center" id="statusChart">
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-4">รายการล่าสุด</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-4 py-3 text-sm font-semibold text-gray-700">ชื่อ</th>
+                            <th class="px-4 py-3 text-sm font-semibold text-gray-700">ประเภท</th>
+                            <th class="px-4 py-3 text-sm font-semibold text-gray-700">วันที่พบ</th>
+                            <th class="px-4 py-3 text-sm font-semibold text-gray-700">สถานที่</th>
+                            <th class="px-4 py-3 text-sm font-semibold text-gray-700">สถานะ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentItemsTable" class="divide-y divide-gray-200">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-semibold mb-4">สถิติตามประเภท</h2>
+            <div id="typeStats" class="space-y-3">
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+        if (!requireLogin()) {
+        }
+    </script>
+    <script src="js/report.js"></script>
+</body>
+</html>
+
